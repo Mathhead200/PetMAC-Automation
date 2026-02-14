@@ -1,0 +1,11 @@
+id,retailer_product__product__internal_item_number,store__id,retailer_product__product__upc,retailer_product__product__title,retailer_product__product__brand__name,max_item_per_cart,price,online_price,attribute_summary,show_on_website,is_taxable,delivery_methods
+18904,210000267614,1,018065984814,"Nature's Miracle Hard Floor Cleaner Dual-Action Pet Stain & Odor Remover, 24-oz",Nature's Miracle,3,13.99,14.99,Size: 24-oz,No,Yes,"PICKUP,HD,SHIP_TO_ME"
+17474,210000266296,1,850024364363,"Wee Away Unscented Formula Pet Odor & Stain Remover, 128-oz",Wee Away,3,38.99,38.99,Size: 128-oz,Yes,Yes,"HD,PICKUP"
+17469,210000189387,1,850024364400,"Wee Away Unscented Formula Pet Odor & Stain Remover, 32-oz",Wee Away,3,18.99,18.99,Size: 32-oz,Yes,Yes,"PICKUP,HD,SHIP_TO_ME"
+17306,210000009270,1,856713005159,"Skout's Honor Pet Stain & Odor Remover, 1-gal",Skout's Honor,99,36.99,36.99,Size: 1-gal,No,Yes,"PICKUP,HD,SHIP_TO_ME"
+16991,210000009274,1,856713005166,"Skout's Honor Pet Urine Destroyer, 1-gal",Skout's Honor,99,34.99,34.99,Size: 1-gal,Yes,Yes,"PICKUP,HD,SHIP_TO_ME"
+13450,210000238970,1,010279106211,"Simple Solution Extreme Cat Stain & Odor Remover Spray, 32-oz",Simple Solution,99,17.99,,Size: 32-oz,Yes,Yes,"HD,PICKUP"
+7456,210000009273,1,856713005128,"Skout's Honor Pet Urine Destroyer, 35-oz",Skout's Honor,99,15.99,,Size: 35-oz,Yes,Yes,"PICKUP,HD,SHIP_TO_ME"
+6163,210000145237,1,852896006105,"Wee Away Original Formula Concentrate, 1-gal",Wee Away,99,30.99,,Size: 1-gal,Yes,Yes,"PICKUP,HD"
+3488,210000026143,1,013292040166,"NaturVet Pet Organics No Go! House Breaking Aid Spray for Dogs & Cats, 16-oz",NaturVet,99,17.99,0.00,Size: 16-oz,Yes,Yes,"SHIP_TO_ME,PICKUP,HD"
+2879,210000009269,1,856713005111,"Skout's Honor Pet Stain & Odor Remover, 35-oz",Skout's Honor,99,15.99,,Size: 35-oz,Yes,Yes,"PICKUP,HD,SHIP_TO_ME"
