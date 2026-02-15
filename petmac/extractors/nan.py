@@ -94,7 +94,8 @@ def extract(pdf_path: Path) -> None:
 					continue
 
 				# UPC code
-				if re.fullmatch(r"\d+", text) and lt(Item_Desciption.x1, wrect.x0, Ord.x0) and UPC_Code.y1 <= wrect.y0 and wrect.y1 < TABLE_STOP:
+				left = Item_Desciption.x1 + (UPC_Code.x0 - Item_Desciption.x1) * 0.9
+				if re.fullmatch(r"\d+", text) and lt(left, wrect.x0, Ord.x0) and UPC_Code.y1 <= wrect.y0 and wrect.y1 < TABLE_STOP:
 					upcs.append(Extract(text, page_num, wrect))
 					continue
 
@@ -134,9 +135,11 @@ def extract(pdf_path: Path) -> None:
 	rates = sorted(rates)
 	amounts = sorted(amounts)
 	_L = (len(item_codes), len(upcs), len(ordered), len(shipped), len(rates), len(amounts))
-	# print("quantities:", *quantities)  # DEBUG
-	# print("skus:", *skus)              # DEBUG
-	# print("prices:", *prices)          # DEBUG
+	# print("item_codes:", *item_codes)  # DEBUG
+	# print("upcs:", *upcs)              # DEBUG
+	# print("ordered:", *ordered)        # DEBUG
+	# print("shipped:", *shipped)        # DEBUG
+	# print("amounts:", *amounts)        # DEBUG
 	_assert(eq(*_L), f"Ragged data table: {_L}")
 
 	# cluster description by SKU positions

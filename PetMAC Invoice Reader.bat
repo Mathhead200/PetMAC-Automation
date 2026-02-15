@@ -1,1 +1,1 @@
-@python "%~dp0\\petmac\\extractors\\extract_invoice.py" %*
+@python "%~dp0\PetMAC Invoice Reader.py" %*

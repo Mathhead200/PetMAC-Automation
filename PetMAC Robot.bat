@@ -1,1 +1,1 @@
-@python "%~dp0\\petmac\\robot\\robot.py" %*
+@python "%~dp0\PetMAC Robot.py" %*
