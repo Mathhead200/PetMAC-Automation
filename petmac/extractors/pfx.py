@@ -7,10 +7,10 @@ from pathlib import Path
 from statistics import stdev
 import pdfplumber
 from tqdm import tqdm
-from .util import Extract, Rect
+from .util import Extract, Rect, distSq
 from ..util import _assert, _check, eq, le
 
-EXPECTED_HEADERS = ["LINE", "NO", "ITEM", "DESCRIPTION", "UPC", "ORD", "SHP", "LIST", "NET"]
+EXPECTED_HEADERS = ["LINE", "ITEM", "DESCRIPTION", "UPC", "ORD", "SHP", "LIST", "NET"]
 
 def extract(pdf_path: Path) -> None:
 	out_path = pdf_path.with_name(f"--[EXTRACTED, PFX]--{pdf_path.stem}.csv")
@@ -33,10 +33,25 @@ def extract(pdf_path: Path) -> None:
 				text = word["text"]
 				if text in headers:
 					# print(page_num, word)  # DEBUG
-					_assert(headers[text] is None, f"'{text}' should only appear once: {word}")
+					_assert(headers[text] is None, f"'{text}' should only appear once per page ({page_num}): {word}")
 					headers[text] = Rect(word)
 			for text in headers:
-				_assert(headers[text] is not None, f"Missing '{text}'")
+				_assert(headers[text] is not None, f"Missing '{text}' on page {page_num}")
+
+			NO = None
+			for word in words:
+				text = word["text"]
+				if text == "NO":
+					if NO is None:
+						NO = Rect(word)
+					else:
+						# keep closest 'NO' to line
+						print(f"Warning: Found another 'NO' on page {page_num}:", word)
+						NO_2 = Rect(word)
+						LINE = headers["LINE"]
+						if distSq(NO_2, LINE) < distSq(NO, LINE):
+							NO = NO_2
+			_assert(NO is not None, f"Missing 'NO' on page {page_num}")
 
 			PRICE_1, PRICE_2 = None, None
 
@@ -52,7 +67,7 @@ def extract(pdf_path: Path) -> None:
 			_assert(PRICE_1 is not None, "Missing 'PRICE' before 'NET")
 			_assert(PRICE_2 is not None, "Missing 'PRICE' after 'NET'")
 
-			LINE_NO = headers["LINE"] + headers["NO"]  # merged
+			LINE_NO = headers["LINE"] + NO  # merged
 			ITEM_AND_DESCRIPTION = headers["ITEM"] + headers["DESCRIPTION"]  # merged 
 			UPC = headers["UPC"]
 			ORD_SHP = headers["ORD"] + headers["SHP"]  # merged

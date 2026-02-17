@@ -1,5 +1,6 @@
 import __future__
 from copy import copy
+from math import sqrt
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	import pdfplumber
@@ -64,8 +65,16 @@ class Extract:
 		return " ".join(self.text)
 	
 	def __iadd__(self, other: Extract) -> Extract:
-		if self.page_num != other.page_num:
-			raise ValueError(f"Can't add two Extract object on different pages: {self.page_num}, {other.page_num}")
+		# if self.page_num != other.page_num:
+		#	raise ValueError(f"Can't add two Extract object on different pages: {self.page_num}, {other.page_num}")
+		self.page_num = min(self.page_num, other.page_num)
 		self.text += other.text
 		self.rect += other.rect
 		return self
+
+
+def distSq(a: Rect, b: Rect) -> float:
+	return (a.x - b.x)**2 + (a.y - b.y)**2
+
+def dist(a: Rect, b: Rect) -> float:
+	return sqrt(distSq(a, b))
